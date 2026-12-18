@@ -21,14 +21,15 @@ jobs:
   # each event, each pubrules' own reusable workflow at the same commit,
   # and `passed` (ci / passed), the check a ruleset requires.
   ci:
-    uses: Sustenaut/pubrules/.github/workflows/service-ci.yml@dc1fa3fb1486e81d28015ec7c9df767867c45b66 # v0.61.1
+    uses: Sustenaut/pubrules/.github/workflows/service-ci.yml@439a40d45591e0bd0c599b2d6efcdb6cb2537636 # v0.64.1
     with:
       plan: |
         {
           "on": {
             "pull_request": {
+              "tested": "run",
               "checks": "run",
-              "tests": "run"
+              "tests": "untested"
             },
             "merge_group": {
               "tested": "run",
@@ -40,7 +41,13 @@ jobs:
               "checks": "untested",
               "tests": "untested"
             }
-          }
+          },
+          "nocode": [
+            "audit/**",
+            "docs/**",
+            "CHANGELOG.md",
+            "corpus/publets/*/unreleased/*.json"
+          ]
         }
       shellcheck: "check.sh with-secrets"
       setup: "python3 -m venv .venv && tests/install-lock .venv/bin/pip"
