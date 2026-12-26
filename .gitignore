@@ -3,3 +3,8 @@
 
 # The local environment, a directory or a link (pubrel prepare links it into its worktree).
 .venv
+
+# What the suite's runs write (make functional, links, coverage).
+/coverage/
+# Python's coverage, run by hand.
+.coverage
